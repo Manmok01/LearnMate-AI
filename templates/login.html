@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2 class="logo">LearnMate <span>AI</span></h2>
+        <!-- <div> -->
+            <!-- <a href="/">Home</a> -->
+            <!-- <a href="/register" class="nav-button">Register</a> -->
+        <!-- </div> -->
+    </nav>
+
+    <div class="form-container">
+
+        <h2>Welcome Back!</h2>
+        <p>Login to continue learning.</p>
+        
+        {% if message %}
+          <div class="message {{ message_type }}">
+            {{ message }}
+          </div>
+        {% endif %}
+        
+        <form action="/login" method="POST">
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account? <a href="/register">Register</a></p>
+
+    </div>
+
+    <footer>
+        <p>© 2026 LearnMate AI. Learn smarter, achieve more.</p>
+    </footer>
+
+</body>
+</html>

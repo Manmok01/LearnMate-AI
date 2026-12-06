@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnMate AI - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+
+        <h2>LearnMate AI</h2>
+
+        <nav>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="{{ url_for('materials') }}">My Materials</a>
+            <a href="#assistant">AI Study Assistant</a>
+            <a href="#quizzes">Practice Quizzes</a>
+            <a href="#progress">My Progress</a>
+        </nav>
+
+        <a href="/logout" class="logout-link">Logout</a>
+
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h2>Dashboard</h2>
+            <p>Welcome back, {{ name }}!</p>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>Learn Smarter with LearnMate AI</h1>
+
+            <p>
+                Your personal learning space is ready.
+                Upload your notes, explore topics and test your knowledge.
+            </p>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="dashboard-features">
+
+            <div class="dashboard-card" id="materials">
+                <h3>My Materials</h3>
+                <p>Upload and manage your study documents.</p>
+            </div>
+
+            <div class="dashboard-card" id="assistant">
+                <h3>AI Study Assistant</h3>
+                <p>Ask questions and understand difficult topics.</p>
+            </div>
+
+            <div class="dashboard-card" id="quizzes">
+                <h3>Practice Quizzes</h3>
+                <p>Test your knowledge with AI-generated quizzes.</p>
+            </div>
+
+            <div class="dashboard-card" id="progress">
+                <h3>My Progress</h3>
+                <p>Track your learning and quiz performance.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

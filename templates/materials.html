@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Materials - LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <aside class="dashboard-sidebar">
+        <h2>LearnMate AI</h2>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/materials" class="active">My Materials</a>
+            <a href="/dashboard#assistant">AI Study Assistant</a>
+            <a href="/dashboard#quizzes">Practice Quizzes</a>
+            <a href="/dashboard#progress">My Progress</a>
+        </nav>
+
+        <a href="/logout" class="logout-link">Logout</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h2>My Materials</h2>
+            <p>Upload and manage your study materials.</p>
+        </header>
+
+        <section class="upload-section">
+            <h2>Upload Study Material</h2>
+            <p>Upload your study materials and start learning with AI.</p>
+
+            {% if message %}
+              <div class="message {{ message_type }}">
+                {{ message }}
+              </div>
+            {% endif %}
+
+            <form action="/materials" method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+                    <h3>Choose your study material</h3>
+
+                    <p>Supported formats: PDF, DOCX, JPG, JPEG, PNG</p>
+
+                    <input type="file" name="study_file"
+                          accept=".pdf,.docx,.jpg,.jpeg,.png"
+                          required>
+                </div>
+
+                <button type="submit" class="upload-btn">
+                    Upload Material
+                </button>
+
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

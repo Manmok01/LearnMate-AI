@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - LearnMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function togglePassword(id, icon) {
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "◉̸";
+    } else {
+        input.type = "password";
+        icon.textContent = "👁";
+    }
+}
+</script>
+<body>
+
+    <nav>
+        <h2 class="logo">LearnMate <span>AI</span></h2>
+        <!-- <div>
+            <a href="/">Home</a>
+            <a href="/login" class="nav-button">Login</a>
+        </div> -->
+    </nav>
+
+    <div class="form-container">
+
+        <h2>Create Account</h2>
+        <p>Start your learning journey with us.</p>
+
+        {% if message %}
+          <div class="message {{ message_type }}">
+            {{ message }}
+          </div>
+        {% endif %}
+        <form action="/register" method="POST">
+
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+            <label>Password</label>
+            <div class="password-container">
+                <input type="password" id="password" name="password"
+                      placeholder="Create a password" required>
+                <span class="toggle-password"
+                      onclick="togglePassword('password', this)">👁</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-container">
+                <input type="password" id="confirm_password"
+                      name="confirm_password"
+                      placeholder="Confirm your password" required>
+                <span class="toggle-password"
+                      onclick="togglePassword('confirm_password', this)">👁</span>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+
+    </div>
+
+    <footer>
+        <p>© 2026 LearnMate AI. Learn smarter, achieve more.</p>
+    </footer>
+
+</body>
+</html>
