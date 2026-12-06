@@ -5,6 +5,8 @@ import re                                                                       
 from flask import Flask, render_template, request, session ,redirect, url_for   #used for creating the web application, rendering HTML templates, handling HTTP requests, managing user sessions, and redirecting users to different routes.
 from werkzeug.security import generate_password_hash,check_password_hash        #used for securely hashing passwords before storing them in the database and verifying hashed passwords during login.
 import sqlite3                                                                  #used for interacting with the SQLite database, allowing the application to store and retrieve user information and other data.
+from flask import send_from_directory,abort                                           #used to serve files from a specified directory, allowing users to download or view uploaded documents.
+
 
 app = Flask(__name__)
 app.secret_key = 'learnmate_secret_key'
@@ -163,6 +165,24 @@ def get_user_documents(user_id):
 
     return documents
 
+#to get the document details for download
+def get_document(document_id, user_id):
+
+    conn = sqlite3.connect('learnmate.db')
+    cursor = conn.cursor()
+
+    cursor.execute('''
+        SELECT original_filename, stored_filename, file_type
+        FROM documents
+        WHERE id = ? AND user_id = ?
+    ''', (document_id, user_id))
+
+    document = cursor.fetchone()
+
+    conn.close()
+
+    return document
+
 
 #Materials
 @app.route('/materials', methods=['GET', 'POST'])
@@ -253,6 +273,35 @@ def materials():
 
     return render_template('materials.html',
                            documents=documents)
+
+
+#download document
+@app.route('/download/<int:document_id>')
+def download_document(document_id):
+
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    document = get_document(
+        document_id,
+        session['user_id']
+    )
+
+    if not document:
+        abort(404)
+
+    user_folder = os.path.join(
+        app.config['UPLOAD_FOLDER'],
+        session['email'].encode().hex()
+    )
+
+    return send_from_directory(
+        user_folder,
+        document[1],
+        as_attachment=True,
+        download_name=document[0]
+    )
+
 
 
 

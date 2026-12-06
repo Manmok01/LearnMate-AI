@@ -129,6 +129,13 @@
                             {{ document[2] | upper }}
                         </span>
 
+                        <a href="{{url_for('download_document', document_id=document[0]) }}"
+                            class="download-icon"
+                            title="Download"
+                            aria-label="Download {{ document[1] }}">
+                            <i data-lucide="download"></i>
+                        </a>
+
                     </div>
 
                     {% endfor %}

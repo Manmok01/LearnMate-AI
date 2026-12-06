@@ -576,6 +576,10 @@ footer {
 
     transition: transform 0.25s ease,
                 box-shadow 0.25s ease;
+
+    text-decoration: none;
+    color:inherit;
+    cursor:pointer;
 }
 
 .dashboard-card:hover {
@@ -837,4 +841,29 @@ footer {
 
 .material-item .file-type {
     flex-shrink: 0;
+}
+
+
+/* Document Download Icon */
+
+.download-icon {
+    color: #5146d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.download-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.download-icon:hover {
+    background: #ede9fe;
+    color: #4338ca;
 }
