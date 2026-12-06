@@ -6,6 +6,41 @@
     <title>My Materials - LearnMate AI</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Convert UTC to local time
+        document.querySelectorAll(".material-date").forEach(function (element) {
+
+            const utcTime = element.dataset.utc;
+            const date = new Date(utcTime.replace(" ", "T") + "Z");
+
+            if (!isNaN(date.getTime())) {
+                element.textContent = date.toLocaleString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true
+                });
+            }
+        });
+
+        // Load Lucide icons
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        } else {
+            console.error("Lucide library failed to load.");
+        }
+
+    });
+</script>
+
+
 <body class="dashboard-page">
 
     <aside class="dashboard-sidebar">
@@ -63,40 +98,49 @@
 
             {% if documents %}
 
-                <div class="materials-table-container">
-                    <table class="materials-table">
-                        <thead>
-                            <tr>
-                                <th>File Name</th>
-                                <th>File Type</th>
-                                <th>Uploaded On (UTC)</th>
-                            </tr>
-                        </thead>
+                <div class="materials-list">
 
-                        <tbody>
-                            {% for document in documents %}
-                            <tr>
-                                <td>{{ document[1] }}</td>
+                    {% for document in documents %}
 
-                                <td>
-                                    <span class="file-type">
-                                        {{ document[2] | upper }}
-                                    </span>
-                                </td>
+                    <div class="material-item">
 
-                                <td>{{ document[3] }}</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+                        <div class="material-icon">
+                            {% if document[2] in ['jpg', 'jpeg', 'png'] %}
+                                <i data-lucide="file-image"></i>
+                            {% else %}
+                                <i data-lucide="file-text"></i>
+                            {% endif %}
+                        </div>
+
+                        <div class="material-info">
+
+                            <span class="material-name">
+                                {{ document[1] }}
+                            </span>
+
+                            <span class="material-date"
+                                data-utc="{{ document[3] }}">
+                                {{ document[3] }} UTC
+                            </span>
+
+                        </div>
+
+                        <span class="file-type">
+                            {{ document[2] | upper }}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
                 </div>
 
             {% else %}
 
-                <div class="empty-materials">
-                    <p>No study materials uploaded yet.</p>
-                    <p>Upload your first document to get started.</p>
-                </div>
+            <div class="empty-materials">
+                <p>No study materials uploaded yet.</p>
+                <p>Upload your first document to get started.</p>
+            </div>
 
             {% endif %}
 

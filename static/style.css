@@ -757,34 +757,6 @@ footer {
     margin-bottom: 20px;
 }
 
-.materials-table-container {
-    overflow-x: auto;
-}
-
-.materials-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-.materials-table th {
-    background: #5146d8;
-    color: white;
-    padding: 15px;
-    font-size: 14px;
-}
-
-.materials-table td {
-    padding: 15px;
-    border-bottom: 1px solid #e4dfff;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.materials-table tbody tr:hover {
-    background: #f5f3ff;
-}
-
 .file-type {
     background: #ede9fe;
     color: #5146d8;
@@ -804,4 +776,65 @@ footer {
 
 .empty-materials p {
     margin: 8px 0;
+}
+
+/* Uploaded Materials List */
+
+.materials-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.material-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 10px;
+    border-bottom: 1px solid #e4dfff;
+    transition: background 0.2s ease;
+}
+
+.material-item:last-child {
+    border-bottom: none;
+}
+
+.material-item:hover {
+    background: #f5f3ff;
+    border-radius: 8px;
+}
+
+.material-icon {
+    color: #7561dc;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.material-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.material-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.material-name {
+    color: #5146d8;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.material-date {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.material-item .file-type {
+    flex-shrink: 0;
 }
