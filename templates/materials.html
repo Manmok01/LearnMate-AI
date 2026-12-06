@@ -57,6 +57,50 @@
 
             </form>
         </section>
+        <section class="materials-section">
+
+            <h2>My Uploaded Materials</h2>
+
+            {% if documents %}
+
+                <div class="materials-table-container">
+                    <table class="materials-table">
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>File Type</th>
+                                <th>Uploaded On (UTC)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for document in documents %}
+                            <tr>
+                                <td>{{ document[1] }}</td>
+
+                                <td>
+                                    <span class="file-type">
+                                        {{ document[2] | upper }}
+                                    </span>
+                                </td>
+
+                                <td>{{ document[3] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="empty-materials">
+                    <p>No study materials uploaded yet.</p>
+                    <p>Upload your first document to get started.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
     </main>
 
 </body>

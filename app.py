@@ -170,6 +170,8 @@ def materials():
     if 'user_id' not in session:
         return redirect(url_for('login'))
 
+    documents = get_user_documents(session['user_id'])
+
     if request.method == 'POST':
 
         file = request.files.get('study_file')  #retrieves the uploaded file from HTML form
@@ -178,14 +180,16 @@ def materials():
             return render_template(
                 'materials.html',
                 message="Please select a file.",
-                message_type="error"
+                message_type="error",
+                documents=documents
             )
 
         if not allowed_file(file.filename):    #allowed_file() checks whether the extension is supported
             return render_template(
                 'materials.html',
                 message="Unsupported file format.",
-                message_type="error"
+                message_type="error",
+                documents=documents
             )
 
         filename = secure_filename(file.filename)     #secure_filename() sanitizes potentially unsafe filename 
@@ -233,7 +237,8 @@ def materials():
             return render_template(
                 'materials.html',
                 message="Unable to save document details.",
-                message_type="error"
+                message_type="error",
+                documents=documents
             )
 
         finally:
@@ -242,10 +247,12 @@ def materials():
         return render_template(
             'materials.html',
             message="File uploaded successfully!",
-            message_type="success"
+            message_type="success",
+            documents=get_user_documents(session['user_id'])
         )
 
-    return render_template('materials.html')
+    return render_template('materials.html',
+                           documents=documents)
 
 
 

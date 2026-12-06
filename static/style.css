@@ -738,3 +738,70 @@ footer {
 .upload-btn:hover {
     background: #4338ca;
 }
+
+
+
+/* Uploaded Materials Section */
+
+.materials-section {
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 16px;
+    border: 1px solid #e4dfff;
+    box-shadow: 0 4px 15px rgba(81, 70, 216, 0.06);
+}
+
+.materials-section h2 {
+    color: #5146d8;
+    margin-bottom: 20px;
+}
+
+.materials-table-container {
+    overflow-x: auto;
+}
+
+.materials-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.materials-table th {
+    background: #5146d8;
+    color: white;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.materials-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e4dfff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.materials-table tbody tr:hover {
+    background: #f5f3ff;
+}
+
+.file-type {
+    background: #ede9fe;
+    color: #5146d8;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-materials {
+    background: #f5f3ff;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    color: #6b7280;
+}
+
+.empty-materials p {
+    margin: 8px 0;
+}
