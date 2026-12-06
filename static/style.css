@@ -674,6 +674,95 @@ footer {
 }
 
 
+/* Hamburger menu */
+
+.menu-toggle {
+    display: none;
+    background: #5146d8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 24px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Responsive sidebar */
+
+@media (max-width: 768px) {
+
+    .dashboard-page {
+        display: block;
+        overflow-x: hidden;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1001;
+    }
+
+    .dashboard-sidebar {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        min-width: 250px;
+        height: 100dvh;
+        padding: 70px 22px 30px;
+        z-index: 1000;
+        overflow-y: auto;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.4s ease-in-out,
+                    visibility 0.4s;
+    }
+
+    .dashboard-sidebar.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .dashboard-sidebar nav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .dashboard-sidebar nav a {
+        margin-left: 0;
+    }
+
+    .dashboard-main {
+        width: auto;
+        margin-left: 0;
+        padding-top: 75px;
+        min-width: 0;
+        transition: margin-left 0.4s ease-in-out;
+    }
+
+    .dashboard-sidebar.active ~ .dashboard-main {
+        margin-left: 250px;
+    }
+
+    .dashboard-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 600px) {
+
+    .dashboard-sidebar.active ~ .dashboard-main {
+        margin-left: 0;
+    }
+}
+
+
 
 /* My Materials Page */
 

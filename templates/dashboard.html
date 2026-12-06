@@ -8,14 +8,30 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.querySelector(".dashboard-sidebar");
+        const isOpen = sidebar.classList.toggle("active");
+
+        document.querySelector(".menu-toggle")
+            .setAttribute("aria-expanded", isOpen);
+    }
+</script>
 
 <body class="dashboard-page">
 
+
+    <button class="menu-toggle" onclick="toggleSidebar()"
+                aria-label="Toggle sidebar" aria-expanded="false">
+            ☰
+    </button>
     <!-- Sidebar -->
     <aside class="dashboard-sidebar">
 
         <h2>LearnMate AI</h2>
 
+
+        
         <nav>
             <a href="/dashboard" class="active">Dashboard</a>
             <a href="{{ url_for('materials') }}">My Materials</a>
